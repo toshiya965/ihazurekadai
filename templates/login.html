@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}ログイン｜StudyLink{% endblock %}
+{% block content %}
+<div class="auth-layout"><div class="auth-intro"><span class="eyebrow">WELCOME BACK</span><h1>今日の学びを、<br><span>ここから始めよう。</span></h1><p>気になる質問を探したり、あなたの疑問を投稿したりできます。</p></div>
+<section class="form-card"><div class="form-heading"><h2>ログイン</h2><p>登録したメールアドレスとパスワードを入力してください。</p></div>
+<form method="post" class="form-stack">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>メールアドレス<input type="email" name="email" autocomplete="email" placeholder="name@example.com" required></label>
+  <label>パスワード<input type="password" name="password" autocomplete="current-password" placeholder="パスワードを入力" required></label>
+  <button class="button button-primary full-button" type="submit">ログインする</button>
+</form><p class="form-switch">アカウントをお持ちでないですか？ <a href="{{ url_for('register') }}">新規登録</a></p>
+</section></div>
+{% endblock %}

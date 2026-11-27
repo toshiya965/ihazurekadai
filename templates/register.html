@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}新規登録｜StudyLink{% endblock %}
+{% block content %}
+<div class="auth-layout"><div class="auth-intro"><span class="eyebrow">JOIN STUDYLINK</span><h1>学び合う仲間と、<br><span>ここからスタート。</span></h1><p>アカウントを作成して、質問や勉強方法を共有しましょう。</p></div>
+<section class="form-card"><div class="form-heading"><h2>新規登録</h2><p>必要な情報を入力してください。</p></div>
+<form method="post" class="form-stack">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>ユーザー名<input type="text" name="display_name" maxlength="20" autocomplete="nickname" placeholder="例：study_student" required></label>
+  <label>メールアドレス<input type="email" name="email" maxlength="254" autocomplete="email" placeholder="name@example.com" required></label>
+  <label>学年<select name="grade" required><option value="">学年を選択</option>{% for grade in grades %}<option value="{{ grade }}">{{ grade }}</option>{% endfor %}</select></label>
+  <label>パスワード<input type="password" name="password" minlength="8" autocomplete="new-password" placeholder="8文字以上" required></label>
+  <label>パスワード（確認）<input type="password" name="password_confirm" minlength="8" autocomplete="new-password" placeholder="もう一度入力" required></label>
+  <p class="form-note">メールアドレスはログイン用です。プロフィールや投稿には表示しません。</p>
+  <button class="button button-primary full-button" type="submit">アカウントを作成する</button>
+</form><p class="form-switch">すでにアカウントをお持ちですか？ <a href="{{ url_for('login') }}">ログイン</a></p>
+</section></div>
+{% endblock %}

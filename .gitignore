@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Local database and instance data
+instance/*.db
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Azure publish secrets - never commit these
+*.PublishSettings
+*.publishsettings
+publish_profile.xml

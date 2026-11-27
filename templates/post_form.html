@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}新規投稿｜StudyLink{% endblock %}
+{% block content %}
+<div class="narrow-page"><a class="back-link" href="{{ url_for('posts') }}">← 掲示板に戻る</a><section class="form-card post-editor"><div class="form-heading"><span class="eyebrow">SHARE YOUR QUESTION</span><h1>新しい投稿を作成</h1><p>質問や勉強方法を、分かりやすく書いてみましょう。</p></div>
+<form method="post" class="form-stack">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>科目<select name="category" required><option value="">科目を選択</option>{% for category in categories %}<option value="{{ category }}">{{ category }}</option>{% endfor %}</select></label>
+  <label>タイトル<input type="text" name="title" maxlength="80" placeholder="例：二次関数の最大値・最小値が分かりません" required></label>
+  <label>本文<textarea name="content" rows="8" maxlength="2000" placeholder="どこが分からないか、試したことなどを具体的に書くと回答がもらいやすくなります。" required></textarea><span class="input-hint">2000文字以内</span></label>
+  <div class="privacy-tip"><strong>投稿するときの注意</strong><p>本名、学校名、住所、電話番号、SNSアカウントなどの個人情報は書き込まないでください。</p></div>
+  <button class="button button-primary full-button" type="submit">投稿する</button>
+</form></section></div>
+{% endblock %}

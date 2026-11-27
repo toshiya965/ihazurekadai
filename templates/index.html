@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}StudyLink｜勉強の悩みを、みんなで解決{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">STUDY TOGETHER, GROW TOGETHER</span>
+    <h1>勉強の悩みを、<br><span>みんなで解決。</span></h1>
+    <p>分からない問題を質問したり、勉強方法を共有したり。<br>高校生同士で学び合える場所、StudyLink。</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="{{ url_for('posts') }}">掲示板を見る <span>→</span></a>
+      {% if current_user %}<a class="button button-light" href="{{ url_for('new_post') }}">質問を投稿する</a>{% else %}<a class="button button-light" href="{{ url_for('register') }}">無料で始める</a>{% endif %}
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+    <div class="visual-note note-main"><span class="note-icon">✎</span><strong>分からないを質問しよう</strong><small>みんなの知識がヒントになる</small></div>
+    <div class="visual-note note-small"><span class="note-check">✓</span><div><strong>解決できた！</strong><small>今日の学びをひとつ増やそう</small></div></div>
+    <div class="visual-dot dot-one"></div><div class="visual-dot dot-two"></div><div class="visual-dot dot-three"></div>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="section-heading"><div><span class="eyebrow">FIND YOUR SUBJECT</span><h2>科目から探す</h2></div><a class="text-link" href="{{ url_for('posts') }}">すべて見る →</a></div>
+  <div class="category-grid">
+    {% for category in categories %}
+      <a class="category-card" href="{{ url_for('posts', category=category) }}"><span class="subject-symbol">{% if category == '数学' %}∑{% elif category == '英語' %}A{% elif category == '国語' %}文{% elif category == '理科' %}⚗{% elif category == '社会' %}地{% else %}＋{% endif %}</span><span>{{ category }}</span><span class="category-arrow">↗</span></a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section-block two-column-section">
+  <div>
+    <div class="section-heading"><div><span class="eyebrow">LATEST QUESTIONS</span><h2>新着投稿</h2></div><a class="text-link" href="{{ url_for('posts') }}">一覧を見る →</a></div>
+    <div class="post-list">
+      {% for post in latest_posts %}{% include '_post_card.html' %}{% else %}<div class="empty-state"><div class="empty-icon">✎</div><strong>まだ投稿がありません</strong><p>最初の質問や勉強方法を投稿してみましょう。</p></div>{% endfor %}
+    </div>
+  </div>
+  <aside class="ranking-panel">
+    <div class="panel-heading"><div><span class="eyebrow">STUDYLINK PICKUP</span><h2>人気投稿</h2></div><span class="trophy">♛</span></div>
+    {% for post in popular_posts %}
+      <a class="ranking-item" href="{{ url_for('post_detail', post_id=post.id) }}"><span class="ranking-number">0{{ loop.index }}</span><span class="ranking-text"><strong>{{ post.title }}</strong><small>{{ post.category }} · ♡ {{ post.like_count }}</small></span><span class="ranking-chevron">›</span></a>
+    {% else %}<p class="muted-text">投稿が集まると人気順に表示されます。</p>{% endfor %}
+    <a class="button button-outline full-button" href="{{ url_for('ranking') }}">ランキングを見る</a>
+  </aside>
+</section>
+
+<section class="bottom-cta"><div><span class="eyebrow">LET'S STUDY TOGETHER</span><h2>その疑問、みんなに聞いてみよう。</h2><p>質問も、勉強のコツも、ここから共有。</p></div><a class="button button-white" href="{{ url_for('new_post') if current_user else url_for('register') }}">{% if current_user %}投稿を作成する{% else %}StudyLinkを始める{% endif %}　→</a></section>
+{% endblock %}

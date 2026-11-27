@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="高校生同士で勉強の質問や学習方法を共有する掲示板 StudyLink">
+  <title>{% block title %}StudyLink{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">S</span><span>Study<span class="brand-accent">Link</span></span></a>
+      <nav class="main-nav" aria-label="メインメニュー">
+        <a href="{{ url_for('posts') }}">掲示板</a>
+        <a href="{{ url_for('ranking') }}">ランキング</a>
+        {% if current_user %}
+          <a href="{{ url_for('mypage') }}">マイページ</a>
+          <a class="nav-post" href="{{ url_for('new_post') }}">＋ 投稿する</a>
+          <form class="nav-logout" action="{{ url_for('logout') }}" method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit">ログアウト</button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('login') }}">ログイン</a>
+          <a class="nav-post" href="{{ url_for('register') }}">新規登録</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-list" aria-live="polite">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand footer-brand" href="{{ url_for('index') }}"><span class="brand-mark">S</span><span>Study<span class="brand-accent">Link</span></span></a>
+      <p>勉強の悩みを、みんなで解決。</p>
+      <small>個人情報や学校名、連絡先などを書き込まないようにしましょう。</small>
+      <small>© StudyLink</small>
+    </div>
+  </footer>
+</body>
+</html>

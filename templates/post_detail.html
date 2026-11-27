@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}{{ post.title }}｜StudyLink{% endblock %}
+{% block content %}
+<div class="narrow-page"><a class="back-link" href="{{ url_for('posts') }}">← 掲示板に戻る</a>
+<article class="detail-card">
+  <div class="detail-tags"><span class="category-pill">{{ post.category }}</span><span class="grade-pill">{{ post.author_grade }}</span>{% if post.is_resolved %}<span class="status-pill resolved">解決済み</span>{% else %}<span class="status-pill">回答受付中</span>{% endif %}</div>
+  <h1>{{ post.title }}</h1>
+  <div class="detail-meta"><span>{{ post.display_name }}</span><span>{{ post.created_at }}</span></div>
+  <div class="detail-content">{{ post.content }}</div>
+  <div class="detail-actions">
+    <form method="post" action="{{ url_for('toggle_like', post_id=post.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="like-button {% if liked %}is-liked{% endif %}" type="submit">♡ {{ post.like_count }} いいね</button></form>
+    {% if current_user and current_user.id == post.user_id %}
+      <form method="post" action="{{ url_for('toggle_resolved', post_id=post.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button button-outline button-small" type="submit">{% if post.is_resolved %}未解決に戻す{% else %}解決済みにする{% endif %}</button></form>
+      <form method="post" action="{{ url_for('delete_post', post_id=post.id) }}" onsubmit="return confirm('この投稿を削除しますか？');"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="delete-button" type="submit">投稿を削除</button></form>
+    {% endif %}
+  </div>
+</article>
+<section class="comments-section" id="comments"><div class="section-heading"><div><span class="eyebrow">DISCUSSION</span><h2>コメント <span class="count-badge">{{ comments|length }}</span></h2></div></div>
+  {% for comment in comments %}<article class="comment-card"><div class="comment-avatar">{{ comment.display_name[:1] }}</div><div class="comment-body"><div class="comment-meta"><strong>{{ comment.display_name }}</strong><span>{{ comment.created_at }}</span></div><p>{{ comment.content }}</p></div></article>{% else %}<div class="empty-state compact-empty"><strong>まだコメントはありません</strong><p>最初の回答を投稿してみましょう。</p></div>{% endfor %}
+  {% if current_user %}<form class="comment-form" method="post" action="{{ url_for('add_comment', post_id=post.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label for="comment-content">コメントを追加</label><textarea id="comment-content" name="content" rows="3" maxlength="1000" placeholder="回答やアドバイスを入力してください" required></textarea><button class="button button-primary" type="submit">コメントを投稿</button></form>{% else %}<div class="login-prompt">コメントするには<a href="{{ url_for('login') }}">ログイン</a>してください。</div>{% endif %}
+</section></div>
+{% endblock %}

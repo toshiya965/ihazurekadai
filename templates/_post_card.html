@@ -1,0 +1,13 @@
+<article class="post-card">
+  <div class="post-card-top">
+    <span class="category-pill">{{ post.category }}</span>
+    {% if post.is_resolved %}<span class="status-pill resolved">解決済み</span>{% else %}<span class="status-pill">回答受付中</span>{% endif %}
+  </div>
+  <a class="post-card-title" href="{{ url_for('post_detail', post_id=post.id) }}">{{ post.title }}</a>
+  <p class="post-card-excerpt">{{ post.content|truncate(100) }}</p>
+  <div class="post-card-meta">
+    <span>{{ post.author_grade }} · {{ post.display_name }}</span>
+    <span>♡ {{ post.like_count }}　コメント {{ post.comment_count }}</span>
+  </div>
+  <div class="post-card-date">{{ post.created_at }}</div>
+</article>

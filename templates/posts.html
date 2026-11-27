@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}掲示板｜StudyLink{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">COMMUNITY BOARD</span><h1>みんなの質問・学び</h1><p>気になる投稿を探したり、あなたの疑問を共有したりしましょう。</p></section>
+<form class="filter-panel" method="get" action="{{ url_for('posts') }}">
+  <label class="search-field"><span>⌕</span><input type="search" name="q" value="{{ keyword }}" placeholder="キーワードで検索"></label>
+  <select name="category"><option value="">すべての科目</option>{% for category in categories %}<option value="{{ category }}" {% if selected_category == category %}selected{% endif %}>{{ category }}</option>{% endfor %}</select>
+  <select name="grade"><option value="">すべての学年</option>{% for grade in grades %}<option value="{{ grade }}" {% if selected_grade == grade %}selected{% endif %}>{{ grade }}</option>{% endfor %}</select>
+  <button class="button button-primary" type="submit">検索する</button>
+</form>
+<div class="listing-heading"><h2>投稿一覧 <span>{{ posts|length }}件</span></h2>{% if current_user %}<a class="button button-primary" href="{{ url_for('new_post') }}">＋ 投稿する</a>{% else %}<a class="button button-primary" href="{{ url_for('login') }}">ログインして投稿</a>{% endif %}</div>
+<div class="post-list post-list-grid">{% for post in posts %}{% include '_post_card.html' %}{% else %}<div class="empty-state wide-empty"><div class="empty-icon">⌕</div><strong>該当する投稿がありません</strong><p>検索条件を変えるか、新しい投稿を作成してみましょう。</p></div>{% endfor %}</div>
+{% endblock %}

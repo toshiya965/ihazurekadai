@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}マイページ｜StudyLink{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">MY STUDY SPACE</span><h1>マイページ</h1><p>{{ current_user.display_name }} さんの投稿を確認できます。</p></section>
+<div class="profile-summary"><div class="profile-avatar">{{ current_user.display_name[:1] }}</div><div><h2>{{ current_user.display_name }}</h2><p>{{ current_user.grade }} · メールアドレスは公開されません</p></div></div>
+<div class="listing-heading"><h2>自分の投稿 <span>{{ posts|length }}件</span></h2><a class="button button-primary" href="{{ url_for('new_post') }}">＋ 投稿する</a></div>
+<div class="post-list post-list-grid">{% for post in posts %}{% include '_post_card.html' %}{% else %}<div class="empty-state wide-empty"><div class="empty-icon">✎</div><strong>まだ投稿がありません</strong><p>質問や勉強方法を投稿してみましょう。</p></div>{% endfor %}</div>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}人気投稿ランキング｜StudyLink{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">COMMUNITY FAVORITES</span><h1>人気投稿ランキング</h1><p>いいねが多い投稿をランキング形式で紹介します。</p></section>
+<div class="ranking-list">{% for post in posts %}<a class="ranking-row" href="{{ url_for('post_detail', post_id=post.id) }}"><span class="ranking-rank">{{ "%02d"|format(loop.index) }}</span><span class="ranking-info"><strong>{{ post.title }}</strong><small>{{ post.category }} · {{ post.author_grade }} · {{ post.display_name }}</small></span><span class="ranking-likes">♡ {{ post.like_count }}</span></a>{% else %}<div class="empty-state"><strong>まだランキングはありません</strong><p>投稿が集まると、いいね数順に表示されます。</p></div>{% endfor %}</div>
+{% endblock %}

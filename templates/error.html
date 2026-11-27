@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}エラー {{ code }}｜StudyLink{% endblock %}
+{% block content %}<div class="error-page"><span class="eyebrow">ERROR {{ code }}</span><h1>{{ code }}</h1><p>{{ message }}</p><a class="button button-primary" href="{{ url_for('index') }}">トップページへ戻る</a></div>{% endblock %}
